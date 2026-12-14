@@ -44,7 +44,7 @@ There is no `404.html` here, so the general 404 check is skipped (`notFoundPage:
 - **Vite 8** — build tool, `base: '/'` in `vite.config.js`
 - **Tailwind CSS 3** — styling via utility classes + component layer in `src/index.css`. Held on 3.4 on purpose: v4 drops Safari before 16.4, and a trial upgrade (2026-10-18) changed line heights and wrapping, so it is a design task, not a version bump. `npm audit` flags Tailwind 3's build-time file-watching dependencies (braces/micromatch, postcss-selector-parser); they only ever see this repo's own files and never ship to the browser, and the only fix is v4.
 - **vite-react-ssg** (routes entry) — prerenders one static page per language
-- **react-router-dom 6** — held on 6 because `vite-react-ssg` (0.9.2, the latest) only accepts `^6.14`; only as the build-time list of those pages (`src/routes.jsx`); nothing navigates through it. Every in-page link is an anchor (`#essentials`, `#about`, etc.)
+- **react-router-dom 6** — held on 6 because `vite-react-ssg` (0.9.3, the latest) only accepts `^6.14`; only as the build-time list of those pages (`src/routes.jsx`); nothing navigates through it. Every in-page link is an anchor (`#essentials`, `#about`, etc.)
 
 ## Project layout
 
@@ -180,7 +180,7 @@ Wording changes go in **all three** dictionaries; figures live in one place each
 ## Deployment
 
 - **GitHub Pages**: push to `main` triggers `.github/workflows/deploy.yml`
-  - Actions pinned to exact versions: `checkout@v7.0.1`, `setup-node@v7.1.0`, `configure-pages@v6.0.0`, `upload-pages-artifact@v5.0.0`, `deploy-pages@v5.0.1`
+  - Actions pinned to exact versions: `checkout@v7.0.1`, `setup-node@v7.2.0`, `configure-pages@v6.0.0`, `upload-pages-artifact@v5.0.0`, `deploy-pages@v5.0.1`
   - Node from `.nvmrc` (26 — the newest line; `engines` says the same), `npm ci`, `npm run build`, artifact from `dist/`
   - Enable at: Settings → Pages → Source → GitHub Actions
 - **Self-hosted**: see `Caddyfile` — drop `dist/` at `/var/www/veli-bol/`, Caddy handles HTTPS
