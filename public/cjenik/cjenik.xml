@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cjenik>
+  <usluga>
+    <naziv>Poludnevni izlet brodom iz Bola – odrasla osoba (po osobi)</naziv>
+    <maloprodajna_cijena valuta="EUR">65.00</maloprodajna_cijena>
+    <poseban_oblik_prodaje>ne</poseban_oblik_prodaje>
+    <bazna_cijena valuta="EUR">65.00</bazna_cijena>
+  </usluga>
+  <usluga>
+    <naziv>Poludnevni izlet brodom iz Bola – dijete od 4 do 10 godina (po osobi)</naziv>
+    <maloprodajna_cijena valuta="EUR">32.50</maloprodajna_cijena>
+    <poseban_oblik_prodaje>ne</poseban_oblik_prodaje>
+    <bazna_cijena valuta="EUR">32.50</bazna_cijena>
+  </usluga>
+  <usluga>
+    <naziv>Privatni izlet brodom u zalazak sunca, 1 sat (po najmu)</naziv>
+    <maloprodajna_cijena valuta="EUR">150.00</maloprodajna_cijena>
+    <poseban_oblik_prodaje>ne</poseban_oblik_prodaje>
+    <bazna_cijena valuta="EUR">150.00</bazna_cijena>
+  </usluga>
+  <usluga>
+    <naziv>Privatni izlet brodom u zalazak sunca, 2 sata (po najmu)</naziv>
+    <maloprodajna_cijena valuta="EUR">300.00</maloprodajna_cijena>
+    <poseban_oblik_prodaje>ne</poseban_oblik_prodaje>
+    <bazna_cijena valuta="EUR">300.00</bazna_cijena>
+  </usluga>
+  <usluga>
+    <naziv>Privatni izlet brodom u zalazak sunca, 3 sata (po najmu)</naziv>
+    <maloprodajna_cijena valuta="EUR">400.00</maloprodajna_cijena>
+    <poseban_oblik_prodaje>ne</poseban_oblik_prodaje>
+    <bazna_cijena valuta="EUR">400.00</bazna_cijena>
+  </usluga>
+  <usluga>
+    <naziv>Hrana na brodu – cijeli roštilj</naziv>
+    <maloprodajna_cijena valuta="EUR">55.00</maloprodajna_cijena>
+    <poseban_oblik_prodaje>ne</poseban_oblik_prodaje>
+    <bazna_cijena valuta="EUR">55.00</bazna_cijena>
+  </usluga>
+  <usluga>
+    <naziv>Hrana na brodu – dječji meni</naziv>
+    <maloprodajna_cijena valuta="EUR">30.00</maloprodajna_cijena>
+    <poseban_oblik_prodaje>ne</poseban_oblik_prodaje>
+    <bazna_cijena valuta="EUR">30.00</bazna_cijena>
+  </usluga>
+  <usluga>
+    <naziv>Hrana na brodu – hladni tanjur</naziv>
+    <maloprodajna_cijena valuta="EUR">20.00</maloprodajna_cijena>
+    <poseban_oblik_prodaje>ne</poseban_oblik_prodaje>
+    <bazna_cijena valuta="EUR">20.00</bazna_cijena>
+  </usluga>
+  <usluga>
+    <naziv>Hrana na brodu – samo palačinke</naziv>
+    <maloprodajna_cijena valuta="EUR">10.00</maloprodajna_cijena>
+    <poseban_oblik_prodaje>ne</poseban_oblik_prodaje>
+    <bazna_cijena valuta="EUR">10.00</bazna_cijena>
+  </usluga>
+</cjenik>

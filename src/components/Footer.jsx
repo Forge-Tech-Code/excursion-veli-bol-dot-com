@@ -60,6 +60,11 @@ export default function Footer() {
                 Instagram
               </a>
             </li>
+            <li>
+              <a href="#price-list" className="hover:text-cream transition-colors">
+                {t.footer.priceList}
+              </a>
+            </li>
           </ul>
         </div>
       </div>

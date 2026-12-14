@@ -8,13 +8,10 @@
 // is the root too, so the English ids are unchanged.
 import { SITE_URL, business, pricing, seo } from './business.js'
 import { localePath, localeTag } from '../i18n/locales.js'
-import { tierPrices } from '../sections/PrivateTour.jsx'
+import { prices } from '../priceList.js'
 import { reviews } from '../sections/Reviews.jsx'
 
 const id = (fragment) => `${SITE_URL}/#${fragment}`
-
-// '€150' -> '150'
-const amount = (price) => price.replace(/[^\d.]/g, '')
 
 // The guest testimonials exactly as the Reviews section shows them — Search
 // Console flags a Product with no `review`, and Google requires that any review
@@ -33,8 +30,8 @@ export function buildGraph(t, lang) {
   const pageId = (fragment) => `${pageUrl}#${fragment}`
   const inLanguage = localeTag[lang]
 
-  const tiers = Object.entries(t.private.tiers).map(([key, tier]) => ({ ...tier, price: tierPrices[key] }))
-  const priceNumbers = tiers.map((tier) => Number(amount(tier.price)))
+  const tiers = Object.entries(t.private.tiers).map(([key, tier]) => ({ ...tier, price: prices[key].price }))
+  const priceNumbers = tiers.map((tier) => tier.price)
 
   const organization = {
     '@type': ['TravelAgency', 'LocalBusiness'],
@@ -169,7 +166,7 @@ export function buildGraph(t, lang) {
         '@type': 'Offer',
         name: `${t.schema.privateOfferName} — ${tier.duration}`,
         description: `${tier.duration} ${t.schema.privateOfferIncludes} ${tier.includes}.`,
-        price: amount(tier.price),
+        price: String(tier.price),
         priceCurrency: pricing.currency,
         priceValidUntil: pricing.priceValidUntil,
         availability: 'https://schema.org/InStock',

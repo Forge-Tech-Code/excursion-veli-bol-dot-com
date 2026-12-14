@@ -57,13 +57,14 @@ src/
     Hero.jsx
     Essentials.jsx   tour info, pricing, map (dark)
     About.jsx        (light)
-    PrivateTour.jsx  private sunset charter, `tierPrices` (#private) (dark)
+    PrivateTour.jsx  private sunset charter (#private) (dark)
     Experience.jsx   "reasons to come aboard" grid (dark)
     FoodOnBoard.jsx  menu add-ons (light)
     Gallery.jsx      2-col photo grid (dark)
     Reviews.jsx      testimonials, `reviews` array (light)
     FAQ.jsx          accordion over `faq.items` (uses useState per item) (dark)
     BookingCTA.jsx   closing call-to-action (#book) (light)
+    PriceList.jsx    every price with its base price, and the XML download (#price-list) (dark)
   i18n/
     locales.js       the languages, their URLs, and which are LIVE
     en.js hr.js de.js  every user-visible string, one dictionary per language
@@ -98,7 +99,7 @@ public/
 is read with `const { t } = useLang()`. `src/i18n/index.jsx` checks at build time that `hr.js` and `de.js`
 have exactly the keys of `en.js`, so a missing string fails `npm run build` and names the key instead of
 shipping an empty heading. Lists that pair text with a price, an icon or a photo are keyed by **id, not
-index** (`private.tiers.h1` ↔ `tierPrices.h1` in `PrivateTour.jsx`, `food.menu.grill` ↔ `prices.grill`,
+index** (`private.tiers.h1` ↔ `prices.h1` in `src/priceList.js`, `food.menu.grill` ↔ `prices.grill`,
 photo alt text by file name), so a reorder cannot mis-pair them.
 
 What is **not** translated: the business name, the guest review quotes and the Morten Smalby quote (they
@@ -160,17 +161,50 @@ refresh, take the same files from `@fontsource-variable/inter` / `playfair-displ
 
 Note: the Navbar links to `#essentials`, `#about`, `#private`, `#experience`, `#food`, `#gallery`, `#reviews` (the `navLinks` array), plus the logo (`#home`) and the Book button (`#book`). Remaining IDs exist for direct/deep linking.
 
-**Section colour rhythm:** sections strictly alternate dark (`bg-navy`) ↔ light (`bg-cream`) down the page. Order: Hero(dark photo) · Essentials(dark) · About(light) · PrivateTour(dark) · History(light) · Experience(dark) · Food(light) · Gallery(dark) · Reviews(light) · FAQ(dark) · Booking(light). The dark Hero flows straight into the dark Essentials (intentional — the hero photo dissolves into the first section); strict alternation runs from Essentials down. Inserting or reordering a section flips this parity — expect to recolour the sections below it to keep the alternation. Dark sections use `section-heading-light`, `text-white/40–60`, `bg-navy-light` cards; light sections use `section-heading`, `text-gray-400–600`, `bg-white` cards + `border-t border-soft`.
+**Section colour rhythm:** sections strictly alternate dark (`bg-navy`) ↔ light (`bg-cream`) down the page. Order: Hero(dark photo) · Essentials(dark) · About(light) · PrivateTour(dark) · History(light) · Experience(dark) · Food(light) · Gallery(dark) · Reviews(light) · FAQ(dark) · Booking(light) · PriceList(dark). The dark Hero flows straight into the dark Essentials (intentional — the hero photo dissolves into the first section); strict alternation runs from Essentials down. Inserting or reordering a section flips this parity — expect to recolour the sections below it to keep the alternation. Dark sections use `section-heading-light`, `text-white/40–60`, `bg-navy-light` cards; light sections use `section-heading`, `text-gray-400–600`, `bg-white` cards + `border-t border-soft`.
 
 ## Content that changes seasonally
 
+**Any price change also goes in the price list** — see the next section.
+
 Wording changes go in **all three** dictionaries; figures live in one place each.
 
-- **Ticket price** — `pricing.adult` in `src/seo/business.js` (the table in `Essentials.jsx` and the schema both read it); the price wording is `essentials.pricing` in the dictionaries
-- **Food menu** — prices in `prices` in `src/sections/FoodOnBoard.jsx`; names and descriptions in `food.menu`
+- **Ticket price** — `adult` and `child` in `src/priceList.js` (the page and the schema both read it); the price wording is `essentials.pricing` in the dictionaries
+- **Food menu** — prices in `src/priceList.js`; names and descriptions in `food.menu`
 - **Tour details** — `essentials.cards` (duration, schedule, destination, group size) and `essentials.included`
-- **Private charter** — prices in `tierPrices` in `src/sections/PrivateTour.jsx`; durations and what each includes in `private.tiers`
+- **Private charter** — prices in `src/priceList.js`; durations and what each includes in `private.tiers`
 - **FAQ** — `faq.items` (also the FAQPage structured data)
+
+## Price list
+
+Two duties since 2026-11-17, both from NN 132/2026, both fed by **`src/priceList.js`**:
+
+1. **An XML file for machines** (item 1584): `public/cjenik/cjenik.xml`. Name, retail price, special-offer yes/no,
+   base price, in that order. The address never changes.
+2. **The base price beside each price customers see** (item 1583): `<BasePrice>` under every displayed price, and the
+   table in `src/sections/PriceList.jsx` (`#price-list`, linked from the footer). It is shown even when nothing has
+   changed. Prices inside sentences (FAQ, About, meta descriptions) do not carry it: the regulation makes it optional
+   in online advertising. The Act (art. 7(8)) reads stricter, so this is a judgement, not settled law.
+
+**The base price** is the price on 2026-09-10. Ours come from this site as it was that day; the client has not confirmed
+them. Food counts as a service here, so it uses that date too, not the 2025-05-02 of groceries (per the Chamber of
+Trades' instructions and the ministry's letter of 2026-09-18).
+
+**The prescribed file name** is `business.priceListName` in `src/seo/business.js`: matični broj obrta (the client is a
+sole trader, so not the OIB), sales place, address, its designation, USLUGE, sequence number, `YYYYMMDD_HHMM`. The
+download uses it, and an identical copy of the file is kept under it in `public/cjenik/arhiva/`.
+**`MATICNI_BROJ` is a placeholder the user accepted on 2026-12-14 until the client sends the number.** Until then the
+published file name does not meet the regulation. Test V21 reports it as a to-do without failing. When the number
+arrives: put it in `priceListName`, rename the copy in `arhiva/`, and remove `todo` from V21. The client must also confirm the service names.
+
+**To change a price** (live by 11:00 that day):
+1. Change `price` in `src/priceList.js`. Leave `base` alone.
+2. Make the same change in `cjenik.xml`.
+3. Raise the sequence number and timestamp in `priceListName`, and copy `cjenik.xml` to `arhiva/` under that name.
+4. Link the replaced file from the price list section for 15 days. After that, delete the link and the file.
+
+A new service's base price is its launch price, with the launch date. Every entry has the same date today, so the code
+has no per-service date; `../word-and-rijec-dot-com` shows how (`baseDate`). Tests V18–V21 check all of this.
 
 ## Adding photos
 

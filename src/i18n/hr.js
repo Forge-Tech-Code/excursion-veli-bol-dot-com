@@ -62,7 +62,7 @@ export default {
       adult: 'Odrasli',
       child: 'Djeca',
       perPerson: 'po osobi',
-      halfPrice: ['Pola', 'cijene'],
+      halfPrice: 'pola cijene',
       free: 'Besplatno',
       familyNote: 'Obiteljski popust — samo pitajte.',
     },
@@ -259,6 +259,18 @@ export default {
     departureLabel: 'Polazak',
   },
 
+  // The wording beside and around prices; the figures are in src/priceList.js.
+  priceList: {
+    heading: 'Cjenik',
+    tour: 'Poludnevni izlet',
+    service: 'Usluga',
+    base: 'Cijena na 10.\u00a09.\u00a02026.',
+    baseOn: 'Cijena na 10.\u00a09.\u00a02026.:',
+    now: 'Cijena danas',
+    note: 'Bazna cijena je cijena koja je vrijedila 10.\u00a09.\u00a02026. Ističe se i kad se cijena nije promijenila.',
+    download: 'Preuzmite cjenik (XML)',
+  },
+
   footer: {
     blurb: ['Obiteljski posao iz Bola na Braču od 1994.', 'Nekoliko gostiju, svaki dan druga skrivena uvala.'],
     explore: 'Istražite',
@@ -272,6 +284,7 @@ export default {
       faq: 'Česta pitanja',
     },
     contact: 'Kontakt',
+    priceList: 'Cjenik',
     place: 'Bol, Hrvatska.',
   },
 

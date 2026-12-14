@@ -62,7 +62,7 @@ export default {
       adult: 'Erwachsene',
       child: 'Kinder',
       perPerson: 'pro Person',
-      halfPrice: ['Halber', 'Preis'],
+      halfPrice: 'halber Preis',
       free: 'Gratis',
       familyNote: 'Familienrabatt möglich — fragen Sie einfach.',
     },
@@ -259,6 +259,18 @@ export default {
     departureLabel: 'Abfahrt',
   },
 
+  // The wording beside and around prices; the figures are in src/priceList.js.
+  priceList: {
+    heading: 'Preisliste',
+    tour: 'Halbtagestour',
+    service: 'Leistung',
+    base: 'Preis am 10.9.2026',
+    baseOn: 'Preis am 10.9.2026:',
+    now: 'Preis heute',
+    note: 'Der frühere Preis steht hier, weil das kroatische Gesetz es verlangt, auch wenn sich nichts geändert hat.',
+    download: 'Preisliste herunterladen (XML, auf Kroatisch)',
+  },
+
   footer: {
     blurb: ['Familienbetrieb aus Bol auf Brač seit 1994.', 'Wenige Gäste, jeden Tag eine andere versteckte Bucht.'],
     explore: 'Entdecken',
@@ -272,6 +284,7 @@ export default {
       faq: 'FAQ',
     },
     contact: 'Kontakt',
+    priceList: 'Preisliste',
     place: 'Bol, Kroatien.',
   },
 

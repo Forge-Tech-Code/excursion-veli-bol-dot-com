@@ -14,6 +14,7 @@ import Gallery from './sections/Gallery'
 import Reviews from './sections/Reviews'
 import FAQ from './sections/FAQ'
 import BookingCTA from './sections/BookingCTA'
+import PriceList from './sections/PriceList'
 
 export default function App({ lang }) {
   return (
@@ -32,6 +33,7 @@ export default function App({ lang }) {
         <Reviews />
         <FAQ />
         <BookingCTA />
+        <PriceList />
       </main>
       <Footer />
       <StructuredData />

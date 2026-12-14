@@ -65,7 +65,7 @@ export default {
       adult: 'Adult',
       child: 'Child',
       perPerson: 'per person',
-      halfPrice: ['Half', 'price'],
+      halfPrice: 'half price',
       free: 'Free',
       familyNote: 'Family discount available — just ask.',
     },
@@ -262,6 +262,18 @@ export default {
     departureLabel: 'Departure',
   },
 
+  // The wording beside and around prices; the figures are in src/priceList.js.
+  priceList: {
+    heading: 'Price list',
+    tour: 'Half-day tour',
+    service: 'Service',
+    base: 'Price on 10\u00a0Sep\u00a02026',
+    baseOn: 'Price on 10\u00a0Sep\u00a02026:',
+    now: 'Price now',
+    note: 'The earlier price is shown because Croatian law requires it, even when nothing has changed.',
+    download: 'Download the price list (XML, in Croatian)',
+  },
+
   footer: {
     blurb: ['Family-run from Bol, Brač since 1994.', 'A handful of guests, a different hidden bay every day.'],
     explore: 'Explore',
@@ -275,6 +287,7 @@ export default {
       faq: 'FAQ',
     },
     contact: 'Get in touch',
+    priceList: 'Price list',
     place: 'Bol, Croatia.',
   },
 
