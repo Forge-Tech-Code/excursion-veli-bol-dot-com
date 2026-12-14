@@ -8,8 +8,8 @@ Website for **Veli Bol Excursions** — a family-run Dalmatian boat tour company
 
 | Layer | Tool | Version |
 |---|---|---|
-| UI Framework | [React](https://react.dev/) | 18 |
-| Build Tool | [Vite](https://vitejs.dev/) | 5 |
+| UI Framework | [React](https://react.dev/) | 19 |
+| Build Tool | [Vite](https://vitejs.dev/) | 8 |
 | Styling | [Tailwind CSS](https://tailwindcss.com/) | 3 |
 | Web Server | [Caddy](https://caddyserver.com/) | 2 |
 | CI / Deploy | [GitHub Actions](https://docs.github.com/en/actions) | — |
