@@ -201,4 +201,18 @@ describe('page: Veli Bol in the browser', () => {
     assert.ok((await answer.boundingBox()).height > 20, 'the answer did not open')
     await page.close()
   })
+
+  test('V18 the menu bar appears once the visitor scrolls, and its links work', async () => {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 800 } })
+    await page.route('**/*', (r) => (r.request().url().startsWith(server.origin) ? r.continue() : r.abort()))
+    await page.goto(server.origin + '/', { waitUntil: 'networkidle' })
+    const bar = page.locator('header').first()
+    const opacity = (v) => page.waitForFunction((v) => getComputedStyle(document.querySelector('header')).opacity === v, v)
+    await opacity('0')
+    await page.mouse.wheel(0, 400)
+    await opacity('1')
+    await bar.locator('nav a').first().click()
+    assert.equal(new URL(page.url()).hash, '#essentials')
+    await page.close()
+  })
 })

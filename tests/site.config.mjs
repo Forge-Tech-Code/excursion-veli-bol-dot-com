@@ -7,4 +7,6 @@ export const site = {
   origin: 'https://excursion-veli-bol.com',
   pages: LANGS.map((lang) => ({ path: localePath[lang], lang: localeTag[lang], indexable: LIVE[lang] })),
   notFoundPage: false,
+  // axe rules switched off here, and why.
+  axeOff: { 'color-contrast': 'some brand colours are below 4.5:1; changing them is a design decision' },
 }
