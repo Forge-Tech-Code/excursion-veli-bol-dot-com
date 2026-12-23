@@ -30,7 +30,7 @@ export default function FoodOnBoard() {
                 </div>
                 <div className="shrink-0 text-right">
                   <p className="font-serif font-bold text-ink text-base">{euro(prices[key].price)}</p>
-                  <BasePrice id={key} className="mt-1 text-gray-500" />
+                  <BasePrice id={key} className="mt-1 text-ink/45" />
                 </div>
               </div>
             ))}

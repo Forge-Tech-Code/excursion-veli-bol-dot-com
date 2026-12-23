@@ -58,14 +58,14 @@ export default function Essentials() {
                   <p className="font-sans text-[10px] text-white/30 mb-2">{ages.adult}</p>
                   <p className="font-serif font-bold text-white text-2xl">{euro(prices.adult.price)}</p>
                   <p className="font-sans text-[10px] text-white/40 mt-1">{e.pricing.perPerson}</p>
-                  <BasePrice id="adult" className="mt-1.5 text-white/50" />
+                  <BasePrice id="adult" className="mt-1.5 text-white/35" />
                 </div>
                 <div className="text-center border-x border-white/5 px-2">
                   <p className="font-sans text-[11px] text-white/50 font-medium mb-1">{e.pricing.child}</p>
                   <p className="font-sans text-[10px] text-white/30 mb-2">{ages.child}</p>
                   <p className="font-serif font-bold text-white text-2xl">{euro(prices.child.price)}</p>
                   <p className="font-sans text-[10px] text-white/40 mt-1">{e.pricing.halfPrice}</p>
-                  <BasePrice id="child" className="mt-1.5 text-white/50" />
+                  <BasePrice id="child" className="mt-1.5 text-white/35" />
                 </div>
                 <div className="text-center">
                   <p className="font-sans text-[11px] text-white/50 font-medium mb-1">{e.pricing.child}</p>

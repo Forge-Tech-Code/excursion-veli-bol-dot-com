@@ -35,7 +35,7 @@ export default function PrivateTour() {
               <p className="font-sans text-xs text-white/40 mt-2 tracking-wide">
                 {p.fromSub}
               </p>
-              <BasePrice id="h1" className="mt-1 text-white/50" />
+              <BasePrice id="h1" className="mt-1 text-white/35" />
             </div>
 
             {/* Tiers */}
@@ -54,7 +54,7 @@ export default function PrivateTour() {
                     </div>
                     <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                       <p className="font-sans text-white/40 text-sm">{includes}</p>
-                      <BasePrice id={key} className="ml-auto text-right text-white/50" />
+                      <BasePrice id={key} className="ml-auto text-right text-white/35" />
                     </div>
                   </div>
                 </div>
