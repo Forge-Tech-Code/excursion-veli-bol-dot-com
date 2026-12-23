@@ -193,9 +193,9 @@ Trades' instructions and the ministry's letter of 2026-09-18).
 **The prescribed file name** is `business.priceListName` in `src/seo/business.js`: matični broj obrta (the client is a
 sole trader, so not the OIB), sales place, address, its designation, USLUGE, sequence number, `YYYYMMDD_HHMM`. The
 download uses it, and an identical copy of the file is kept under it in `public/cjenik/arhiva/`.
-**`MATICNI_BROJ` is a placeholder the user accepted on 2026-12-14 until the client sends the number.** Until then the
+**The number is missing: the user chose to go live without it on 2026-12-23, until the client sends it.** Until then the
 published file name does not meet the regulation. Test V21 reports it as a to-do without failing. When the number
-arrives: put it in `priceListName`, rename the copy in `arhiva/`, and remove `todo` from V21. The client must also confirm the service names.
+arrives: put it at the front of `priceListName`, rename the copy in `arhiva/`, and remove `todo` from V21. The client must also confirm the service names.
 
 **To change a price** (live by 11:00 that day):
 1. Change `price` in `src/priceList.js`. Leave `base` alone.

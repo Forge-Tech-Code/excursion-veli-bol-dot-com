@@ -32,8 +32,8 @@ export const business = {
   ],
   // The file name NN 132/2026 prescribes for public/cjenik/cjenik.xml, given to
   // the download; the URL itself must never change. See CLAUDE.md → Price list.
-  // MATICNI_BROJ is a placeholder until the client's number is in.
-  priceListName: 'MATICNI_BROJ_BROD_PORAT_BOLSKIH_POMORACA_BOL_01_USLUGE_1_20261214_1615.xml',
+  // The client's number goes in front once it is in; live without it since 2026-12-23.
+  priceListName: 'BROD_PORAT_BOLSKIH_POMORACA_BOL_01_USLUGE_1_20261214_1615.xml',
   rating: { value: '5', count: '38' },
 }
 

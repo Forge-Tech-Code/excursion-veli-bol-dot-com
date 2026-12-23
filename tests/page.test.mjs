@@ -216,10 +216,10 @@ describe('page: Veli Bol', () => {
     }
   })
 
-  // A to-do is reported but does not fail the run: the user accepted a placeholder on 2026-12-14.
+  // A to-do is reported but does not fail the run: the user chose to go live without the number on 2026-12-23.
   // Remove `todo` once the number is in.
   test('V21 the price list\'s file name has the client\'s 8-digit matični broj obrta', { todo: 'waiting for the client\'s number' }, () => {
-    assert.match(business.priceListName, /^\d{8}_.+_USLUGE_\d+_\d{8}_\d{4}\.xml$/, 'still a placeholder')
+    assert.match(business.priceListName, /^\d{8}_.+_USLUGE_\d+_\d{8}_\d{4}\.xml$/, 'no number yet')
   })
 })
 
