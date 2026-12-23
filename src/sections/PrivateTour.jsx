@@ -1,9 +1,6 @@
 import { useLang } from '../i18n'
-
-// Charter prices, keyed like `private.tiers` in each dictionary (which holds
-// the duration and what is included). Also the source for the Service offers
-// in src/seo/schema.js.
-export const tierPrices = { h1: '€150', h2: '€300', h3: '€400' }
+import { euro, prices } from '../priceList.js'
+import BasePrice from '../components/BasePrice'
 
 // Photos down the right-hand side; the alt text is `private.photos` in each
 // dictionary, keyed by the same file name.
@@ -33,11 +30,12 @@ export default function PrivateTour() {
             {/* Headline rate */}
             <div className="mb-8">
               <p className="font-serif font-bold text-white text-5xl leading-none">
-                {p.from} {tierPrices.h1}
+                {p.from} {euro(prices.h1.price)}
               </p>
               <p className="font-sans text-xs text-white/40 mt-2 tracking-wide">
                 {p.fromSub}
               </p>
+              <BasePrice id="h1" className="mt-1 text-white/70" />
             </div>
 
             {/* Tiers */}
@@ -52,9 +50,12 @@ export default function PrivateTour() {
                   <div className="flex-1">
                     <div className="flex items-baseline justify-between gap-4 mb-0.5">
                       <p className="font-sans font-semibold text-white text-sm">{duration}</p>
-                      <p className="font-serif font-bold text-amber text-base">{tierPrices[key]}</p>
+                      <p className="font-serif font-bold text-amber text-base">{euro(prices[key].price)}</p>
                     </div>
-                    <p className="font-sans text-white/40 text-sm">{includes}</p>
+                    <div className="flex items-baseline justify-between gap-4">
+                      <p className="font-sans text-white/40 text-sm">{includes}</p>
+                      <BasePrice id={key} className="text-right text-white/70" />
+                    </div>
                   </div>
                 </div>
               ))}

@@ -9,6 +9,7 @@ import path from 'node:path'
 import { chromium } from 'playwright'
 import { DIST, loadPage, pageUrl, nodeOfType, graphNodes, typesOf, textOf, norm, cssFiles, isFile, serveDist } from './lib.mjs'
 import { SITE_URL, business, pricing } from '../src/seo/business.js'
+import { euro, priceList } from '../src/priceList.js'
 import { LANGS, LIVE, LIVE_LANGS, localePath, localeTag } from '../src/i18n/locales.js'
 import en from '../src/i18n/en.js'
 import hr from '../src/i18n/hr.js'
@@ -58,7 +59,7 @@ describe('page: Veli Bol', () => {
   for (const { lang, path: p, document } of pages) {
     describe(`${p}`, () => {
       test('V04 every section the menu and footer link to exists', () => {
-        const ids = ['home', 'essentials', 'about', 'private', 'history', 'experience', 'food', 'gallery', 'reviews', 'faq', 'book', 'contact']
+        const ids = ['home', 'essentials', 'about', 'private', 'history', 'experience', 'food', 'gallery', 'reviews', 'faq', 'book', 'price-list', 'contact']
         assert.deepEqual(ids.filter((id) => !document.getElementById(id)), [])
         const nav = [...document.querySelectorAll('header a[href^="#"]')].map((a) => a.getAttribute('href'))
         for (const h of ['#essentials', '#about', '#private', '#experience', '#food', '#gallery', '#reviews', '#book']) {
@@ -67,7 +68,7 @@ describe('page: Veli Bol', () => {
       })
 
       test('V05 sections alternate navy and cream from Essentials down', () => {
-        const order = ['essentials', 'about', 'private', 'history', 'experience', 'food', 'gallery', 'reviews', 'faq', 'book']
+        const order = ['essentials', 'about', 'private', 'history', 'experience', 'food', 'gallery', 'reviews', 'faq', 'book', 'price-list']
         const bands = order.map((id) => (document.getElementById(id).getAttribute('class').match(/\bbg-(navy|cream)\b/) ?? [])[1])
         bands.forEach((b, i) => assert.equal(b, i % 2 === 0 ? 'navy' : 'cream', `#${order[i]} is ${b}`))
       })
@@ -173,6 +174,52 @@ describe('page: Veli Bol', () => {
       const same = headings(pg.document).filter((h, i) => h === english[i])
       assert.deepEqual(same, [], `${pg.path} still has English headings`)
     }
+  })
+
+  // NN 132/2026: the XML price file (item 1584) and the base price beside each price (item 1583).
+  test('V18 the XML price list has the prescribed fields, in order, and the prices in priceList.js', () => {
+    const xml = readFileSync(path.join(DIST, 'cjenik/cjenik.xml'), 'utf8')
+    const listed = [...xml.matchAll(/<usluga>([\s\S]*?)<\/usluga>/g)].map((m) =>
+      [...m[1].matchAll(/<(\w+)(?: valuta="EUR")?>([^<]*)<\/\1>/g)].map((f) => [f[1], f[2]]))
+    assert.deepEqual(listed, priceList.map((s) => [
+      ['naziv', s.naziv],
+      ['maloprodajna_cijena', s.price.toFixed(2)],
+      ['poseban_oblik_prodaje', 'ne'],
+      ['bazna_cijena', s.base.toFixed(2)],
+    ]))
+  })
+
+  test('V19 the XML is also published under its prescribed name, which the download uses', () => {
+    const named = path.join(DIST, 'cjenik/arhiva', business.priceListName)
+    assert.ok(isFile(named), `${named} is missing`)
+    assert.equal(readFileSync(named, 'utf8'), readFileSync(path.join(DIST, 'cjenik/cjenik.xml'), 'utf8'))
+    for (const { path: p, document } of pages) {
+      assert.ok(document.querySelector('footer a[href="#price-list"]'), `${p}: no footer link`)
+      const link = document.querySelector('#price-list a[href="/cjenik/cjenik.xml"]')
+      assert.equal(link?.getAttribute('download'), business.priceListName, p)
+    }
+  })
+
+  test('V20 every price is in the table and in its own section, with its base price', () => {
+    const where = { tour: 'essentials', private: 'private', food: 'food' }
+    for (const { lang, path: p, document } of pages) {
+      const baseOn = norm(dictionaries[lang].priceList.baseOn)
+      const rows = [...document.querySelectorAll('#price-list tbody tr')]
+        .map((tr) => [...tr.querySelectorAll('td')].map((td) => norm(textOf(td))))
+        .filter((cells) => cells.length)
+      assert.deepEqual(rows, priceList.map((s) => [euro(s.base), euro(s.price)]), p)
+      for (const s of priceList) {
+        const lines = [...document.getElementById(where[s.group]).querySelectorAll('p')].map((el) => norm(textOf(el)))
+        assert.ok(lines.some((l) => l.endsWith(euro(s.price)) && !l.startsWith(baseOn)), `${p} ${s.id}: no price`)
+        assert.ok(lines.includes(`${baseOn} ${euro(s.base)}`), `${p} ${s.id}: no base price`)
+      }
+    }
+  })
+
+  // A to-do is reported but does not fail the run: the user accepted a placeholder on 2026-12-14.
+  // Remove `todo` once the number is in.
+  test('V21 the price list\'s file name has the client\'s 8-digit matični broj obrta', { todo: 'waiting for the client\'s number' }, () => {
+    assert.match(business.priceListName, /^\d{8}_.+_USLUGE_\d+_\d{8}_\d{4}\.xml$/, 'still a placeholder')
   })
 })
 

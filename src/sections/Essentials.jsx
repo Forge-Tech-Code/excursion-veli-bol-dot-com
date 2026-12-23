@@ -1,9 +1,9 @@
 import { useLang } from '../i18n'
-import { pricing } from '../seo/business.js'
+import { ages, euro, prices } from '../priceList.js'
+import BasePrice from '../components/BasePrice'
 
 // The text for the info cards, the included list and the price table is
-// `essentials` in each dictionary; the figures live here and in business.js.
-const ages = { adult: '10+', child: '4–10', infant: '0–4' }
+// `essentials` in each dictionary; the figures are in src/priceList.js.
 
 export default function Essentials() {
   const { t } = useLang()
@@ -56,13 +56,16 @@ export default function Essentials() {
                 <div className="text-center">
                   <p className="font-sans text-[11px] text-white/50 font-medium mb-1">{e.pricing.adult}</p>
                   <p className="font-sans text-[10px] text-white/30 mb-2">{ages.adult}</p>
-                  <p className="font-serif font-bold text-white text-2xl">€{pricing.adult}</p>
+                  <p className="font-serif font-bold text-white text-2xl">{euro(prices.adult.price)}</p>
                   <p className="font-sans text-[10px] text-white/40 mt-1">{e.pricing.perPerson}</p>
+                  <BasePrice id="adult" className="mt-1.5 text-white/70" />
                 </div>
                 <div className="text-center border-x border-white/5 px-2">
                   <p className="font-sans text-[11px] text-white/50 font-medium mb-1">{e.pricing.child}</p>
                   <p className="font-sans text-[10px] text-white/30 mb-2">{ages.child}</p>
-                  <p className="font-serif font-bold text-white text-xl leading-tight">{e.pricing.halfPrice[0]}<br />{e.pricing.halfPrice[1]}</p>
+                  <p className="font-serif font-bold text-white text-2xl">{euro(prices.child.price)}</p>
+                  <p className="font-sans text-[10px] text-white/40 mt-1">{e.pricing.halfPrice}</p>
+                  <BasePrice id="child" className="mt-1.5 text-white/70" />
                 </div>
                 <div className="text-center">
                   <p className="font-sans text-[11px] text-white/50 font-medium mb-1">{e.pricing.child}</p>

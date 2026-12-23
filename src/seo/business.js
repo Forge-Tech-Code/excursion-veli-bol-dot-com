@@ -1,6 +1,7 @@
 // Single source of truth for the business facts that appear in structured data,
 // meta tags and the sitemap. Everything here must match what's on the page —
 // Google penalises schema that contradicts the visible content.
+import { prices } from '../priceList.js'
 
 export const SITE_URL = 'https://excursion-veli-bol.com'
 
@@ -29,12 +30,16 @@ export const business = {
     'https://www.tripadvisor.ca/Attraction_Review-g303802-d34501358-Reviews-Excursion_VELI_Bol-Bol_Brac_Island_Split_Dalmatia_County_Dalmatia.html',
     'https://maps.app.goo.gl/SpNcdWgtLhwKhRzH7',
   ],
+  // The file name NN 132/2026 prescribes for public/cjenik/cjenik.xml, given to
+  // the download; the URL itself must never change. See CLAUDE.md → Price list.
+  // MATICNI_BROJ is a placeholder until the client's number is in.
+  priceListName: 'MATICNI_BROJ_BROD_PORAT_BOLSKIH_POMORACA_BOL_01_USLUGE_1_20261214_1615.xml',
   rating: { value: '5', count: '38' },
 }
 
-// Ticket prices, in EUR. Mirrors the pricing table in Essentials.jsx.
+// The ticket offer in the structured data. The figure comes from src/priceList.js.
 export const pricing = {
-  adult: '65',
+  adult: String(prices.adult.price),
   currency: 'EUR',
   // Offers without an end date get flagged in Search Console; bump this when
   // the season's prices are confirmed.

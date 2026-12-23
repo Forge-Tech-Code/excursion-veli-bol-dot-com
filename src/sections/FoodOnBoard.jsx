@@ -1,7 +1,6 @@
 import { useLang } from '../i18n'
-
-// Menu prices, keyed like `food.menu` in each dictionary (name + description).
-const prices = { grill: '€55', kids: '€30', cold: '€20', pancakes: '€10' }
+import { euro, prices } from '../priceList.js'
+import BasePrice from '../components/BasePrice'
 
 export default function FoodOnBoard() {
   const { t } = useLang()
@@ -29,7 +28,10 @@ export default function FoodOnBoard() {
                   <p className="font-sans font-semibold text-ink text-sm mb-1">{name}</p>
                   <p className="font-sans text-xs text-gray-400">{desc}</p>
                 </div>
-                <p className="font-serif font-bold text-ink text-base shrink-0">{prices[key]}</p>
+                <div className="shrink-0 text-right">
+                  <p className="font-serif font-bold text-ink text-base">{euro(prices[key].price)}</p>
+                  <BasePrice id={key} className="mt-1 text-gray-500" />
+                </div>
               </div>
             ))}
           </div>
