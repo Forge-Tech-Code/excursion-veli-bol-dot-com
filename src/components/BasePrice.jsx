@@ -5,7 +5,7 @@ import { euro, prices } from '../priceList.js'
 export default function BasePrice({ id, className = '' }) {
   const { t } = useLang()
   return (
-    <p className={`font-sans text-[11px] leading-snug ${className}`}>
+    <p className={`font-sans text-[10px] leading-snug ${className}`}>
       {t.priceList.baseOn} {euro(prices[id].base)}
     </p>
   )
